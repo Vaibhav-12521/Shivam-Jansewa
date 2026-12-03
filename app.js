@@ -294,22 +294,77 @@
   render();
 
   const installBtns = document.querySelectorAll('[data-install]');
+  const howto = document.getElementById('howto');
+  const howtoBody = document.getElementById('howto-body');
+  const ua = navigator.userAgent;
+  const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const inAppBrowser = /FBAN|FBAV|Instagram|Line\/|Snapchat|; wv\)/.test(ua);
   let deferredPrompt = null;
+
+  const setInstallVisible = (show) => installBtns.forEach((b) => (b.hidden = !show));
+  setInstallVisible(!isStandalone());
+
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredPrompt = e;
-    installBtns.forEach((b) => (b.hidden = false));
+    setInstallVisible(true);
   });
+
+  const step = (html) => `<li><span>${html}</span></li>`;
+  const guide = () => {
+    if (!window.isSecureContext) {
+      return `<p class="howto__warn">ऐप तभी इंस्टॉल होगा जब वेबसाइट <b>https://</b> वाले लिंक से खुली हो। अभी यह पेज सुरक्षित लिंक से नहीं खुला है।</p>
+        <ol>${step('वेबसाइट को उसके <b>https://</b> लिंक से खोलें।')}${step('फिर से <b>ऐप इंस्टॉल करें</b> बटन दबाएँ।')}</ol>`;
+    }
+    if (inAppBrowser) {
+      return `<p>यह पेज किसी ऐप के अंदर वाले ब्राउज़र में खुला है, वहाँ से इंस्टॉल नहीं होता।</p>
+        <ol>${step('ऊपर कोने में <b>⋮</b> या <b>…</b> दबाएँ।')}${step('<b>Open in Chrome</b> या <b>ब्राउज़र में खोलें</b> चुनें।')}${step('वहाँ <b>ऐप इंस्टॉल करें</b> बटन दबाएँ।')}</ol>`;
+    }
+    if (isIOS) {
+      return `<ol>${step('नीचे या ऊपर दिए <b>Share</b> बटन <span class="howto__ico">⬆︎</span> को दबाएँ।')}${step('सूची में नीचे जाकर <b>Add to Home Screen</b> (होम स्क्रीन में जोड़ें) चुनें।')}${step('ऊपर दाईं ओर <b>Add</b> दबाएँ।')}</ol>`;
+    }
+    return `<ol>${step('ब्राउज़र में ऊपर दाईं ओर <b>⋮</b> मेन्यू दबाएँ।')}${step('<b>Install app</b> या <b>Add to Home screen</b> चुनें।')}${step('पूछे जाने पर <b>Install</b> दबाएँ।')}</ol>
+      <p class="howto__note">अगर विकल्प न दिखे तो पेज को एक बार रीलोड करके कुछ सेकंड रुकें, फिर कोशिश करें।</p>`;
+  };
+
+  const openHowto = () => {
+    howtoBody.innerHTML = guide();
+    if (typeof howto.showModal === 'function') howto.showModal();
+    else howto.setAttribute('open', '');
+  };
+  const closeHowto = () => {
+    howto.classList.add('is-closing');
+    setTimeout(() => {
+      howto.classList.remove('is-closing');
+      if (typeof howto.close === 'function') howto.close();
+      else howto.removeAttribute('open');
+    }, 180);
+  };
+  howto.addEventListener('click', (e) => {
+    if (e.target === howto || e.target.closest('[data-close]')) closeHowto();
+  });
+  howto.addEventListener('cancel', (e) => {
+    e.preventDefault();
+    closeHowto();
+  });
+
   installBtns.forEach((b) =>
     b.addEventListener('click', async () => {
-      if (!deferredPrompt) return;
+      if (!deferredPrompt) {
+        openHowto();
+        return;
+      }
       deferredPrompt.prompt();
-      await deferredPrompt.userChoice;
+      const { outcome } = await deferredPrompt.userChoice;
       deferredPrompt = null;
-      installBtns.forEach((x) => (x.hidden = true));
+      if (outcome === 'accepted') setInstallVisible(false);
     })
   );
-  window.addEventListener('appinstalled', () => installBtns.forEach((b) => (b.hidden = true)));
+  window.addEventListener('appinstalled', () => {
+    deferredPrompt = null;
+    setInstallVisible(false);
+  });
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {

@@ -1400,3 +1400,147 @@ section {
     transform: none;
   }
 }
+
+.howto {
+  border: 0;
+  padding: 0;
+  margin: auto;
+  background: transparent;
+  max-width: min(420px, calc(100vw - 32px));
+  width: 100%;
+  color: var(--ink);
+  overflow: visible;
+}
+.howto::backdrop {
+  background: rgb(30 26 21 / 0.45);
+  animation: howto-fade 200ms var(--ease-out);
+}
+.howto[open] .howto__card {
+  animation: howto-in 260ms var(--ease-out);
+}
+.howto.is-closing .howto__card {
+  animation: howto-out 180ms ease-in forwards;
+}
+.howto.is-closing::backdrop {
+  animation: howto-fade 180ms ease-in reverse forwards;
+}
+.howto__card {
+  background: var(--card);
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: 0 24px 60px -20px rgb(30 26 21 / 0.45);
+}
+.howto__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.howto__head img {
+  border-radius: 12px;
+  flex: none;
+}
+.howto__head h2 {
+  font-family: var(--serif);
+  font-size: 22px;
+  line-height: 1.3;
+  margin: 0;
+}
+.howto__head p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+.howto__body ol {
+  list-style: none;
+  counter-reset: s;
+  padding: 0;
+  margin: 0 0 12px;
+  display: grid;
+  gap: 10px;
+}
+.howto__body li {
+  counter-increment: s;
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 10px;
+  align-items: start;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.howto__body li::before {
+  content: counter(s);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgb(30 91 62 / 0.1);
+  color: var(--hara);
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+}
+.howto__body p {
+  margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.howto__warn {
+  background: rgb(184 50 31 / 0.08);
+  color: var(--sindoor) !important;
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.howto__ico {
+  display: inline-block;
+  font-size: 13px;
+}
+.howto__ok {
+  width: 100%;
+  justify-content: center;
+  margin-top: 6px;
+}
+@keyframes howto-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+}
+@keyframes howto-out {
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+@keyframes howto-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (max-width: 719px) {
+  .howto {
+    margin: auto auto 0;
+    max-width: 100%;
+  }
+  .howto__card {
+    border-radius: 22px 22px 0 0;
+    padding: 22px 20px calc(20px + env(safe-area-inset-bottom));
+  }
+  @keyframes howto-in {
+    from {
+      transform: translateY(100%);
+    }
+  }
+  @keyframes howto-out {
+    to {
+      transform: translateY(100%);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .howto[open] .howto__card,
+  .howto.is-closing .howto__card {
+    animation-name: howto-fade;
+  }
+}
