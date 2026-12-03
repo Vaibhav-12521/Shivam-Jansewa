@@ -138,6 +138,23 @@
     },
   ];
 
+  const ICONS = {
+    kary: 'M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z',
+    pan: 'M2 6a1 1 0 0 1 1-1h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1zM2 10h20M6 15h4',
+    pahchan: 'M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM9 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM5.5 16.5c.6-1.8 2-2.8 3.5-2.8s2.9 1 3.5 2.8M15 9h3M15 13h3',
+    krishi: 'M12 21v-9M12 12C12 7 8.5 4 3 4c0 5 4 8 9 8zM12 14c0-4 3-7 8.5-7 0 4.5-3.5 7-8.5 7z',
+    yatra: 'M5 17h14V7a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4zM5 11h14M7.5 20v-3M16.5 20v-3M8 14h.01M16 14h.01',
+    bill: 'M13 2 4 14h7l-1 8 9-12h-7z',
+    rojgar: 'M22 9 12 4 2 9l10 5 10-5zM6 11v5c3 2.2 9 2.2 12 0v-5M22 9v5',
+    dharmik: 'M12 3c3 4 4.5 6 4.5 8a4.5 4.5 0 0 1-9 0c0-2 1.5-4 4.5-8zM3 17h18c-1 2.5-4.5 4-9 4s-8-1.5-9-4z',
+    pension: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-6 7-6s7 2 7 6M16 3.5a4 4 0 0 1 0 7M22 21c0-3-1.5-5-4-5.7',
+    shikayat: 'M3 10v4a1 1 0 0 0 1 1h2l6 4V5L6 9H4a1 1 0 0 0-1 1zM16 9a3 3 0 0 1 0 6M19 6a7 7 0 0 1 0 12',
+    anya: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+    vishesh: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4',
+  };
+  const icon = (id) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[id] || ICONS.anya}" /></svg>`;
+  const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>';
+
   const pad = (n) => String(n).padStart(2, '0');
 
   const waLink = (topic) => {
@@ -198,15 +215,18 @@
         .map(([label]) => {
           const safe = escapeHtml(label);
           const text = re ? safe.replace(re, (m) => `<mark>${m}</mark>`) : safe;
-          return `<li><a href="${waLink(label)}" target="_blank" rel="noopener"><span>${text}</span><span class="go">पूछें →</span></a></li>`;
+          return `<li><a href="${waLink(label)}" target="_blank" rel="noopener"><span>${text}</span><span class="go" aria-hidden="true">${ARROW}</span></a></li>`;
         })
         .join('');
       const open = !phone.matches || Boolean(q) || activeCat !== 'all' || ++openedOnPhone === 1;
       return `<details class="book"${open ? ' open' : ''}>
         <summary class="book__head">
-          <span class="book__no">${pad(i + 1)}</span>
-          <h3>${escapeHtml(cat.title)}</h3>
-          <span class="book__n">${String(items.length)} सेवाएँ</span>
+          <span class="book__icon">${icon(cat.id)}</span>
+          <span class="book__title">
+            <h3>${escapeHtml(cat.title)}</h3>
+            <span class="book__n">${String(items.length)} सेवाएँ</span>
+          </span>
+          <span class="book__no" aria-hidden="true">${pad(i + 1)}</span>
           <svg class="book__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
         </summary>
         <ul>${rows}</ul>
