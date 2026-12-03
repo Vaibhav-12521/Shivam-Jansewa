@@ -150,9 +150,7 @@
     },
   ];
 
-  const HINDI_DIGITS = '०१२३४५६७८९';
-  const toHindi = (n) => String(n).replace(/\d/g, (d) => HINDI_DIGITS[d]);
-  const pad = (n) => toHindi(String(n).padStart(2, '0'));
+  const pad = (n) => String(n).padStart(2, '0');
 
   const waLink = (topic) => {
     const text = topic
@@ -169,11 +167,11 @@
   });
 
   const year = document.getElementById('year');
-  if (year) year.textContent = toHindi(new Date().getFullYear());
+  if (year) year.textContent = String(new Date().getFullYear());
 
   const total = CATEGORIES.reduce((n, c) => n + c.items.length, 0);
   const countBadge = document.querySelector('[data-count]');
-  if (countBadge) countBadge.textContent = `${toHindi(Math.floor(total / 10) * 10)}+`;
+  if (countBadge) countBadge.textContent = `${String(Math.floor(total / 10) * 10)}+`;
 
   const ledger = document.getElementById('ledger');
   const chips = document.getElementById('chips');
@@ -217,14 +215,14 @@
         <header class="book__head">
           <span class="book__no">${pad(i + 1)}</span>
           <h3>${escapeHtml(cat.title)}</h3>
-          <span class="book__n">${toHindi(items.length)} सेवाएँ</span>
+          <span class="book__n">${String(items.length)} सेवाएँ</span>
         </header>
         <ul>${rows}</ul>
       </article>`;
     }).join('');
 
     ledger.innerHTML = html;
-    count.textContent = `${toHindi(shown)} सेवाएँ`;
+    count.textContent = `${String(shown)} सेवाएँ`;
     empty.hidden = shown > 0;
     if (!shown) emptyWa.href = waLink(input.value.trim());
 
