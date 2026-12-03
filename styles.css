@@ -226,6 +226,14 @@ em {
   height: 72px;
 }
 
+.topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+[hidden] {
+  display: none !important;
+}
 .brand {
   display: flex;
   align-items: center;
@@ -279,8 +287,13 @@ em {
   }
 }
 @media (max-width: 520px) {
-  .topbar .btn--sm {
+  .topbar .btn--ink {
     display: none;
+  }
+  .topbar .install {
+    min-height: 38px;
+    padding: 0 12px;
+    font-size: 14px;
   }
 }
 
@@ -759,13 +772,35 @@ section {
   align-items: baseline;
   gap: 12px;
   padding: 18px 20px 14px;
+  list-style: none;
+  cursor: default;
+}
+.book__head::-webkit-details-marker {
+  display: none;
+}
+.book[open] .book__head {
   border-bottom: 1px solid var(--line);
-  border-top: 5px solid var(--tone, var(--hara));
 }
 .book__no {
   font-family: var(--serif);
-  color: var(--tone, var(--hara));
+  color: var(--hara);
   font-size: 18px;
+}
+.book__chev {
+  display: none;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  align-self: center;
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 250ms var(--ease-out);
+}
+.book[open] .book__chev {
+  transform: rotate(180deg);
 }
 .book__head h3 {
   font-size: 24px;
@@ -798,7 +833,7 @@ section {
   flex: none;
   width: 7px;
   height: 7px;
-  border: 1.5px solid var(--tone, var(--hara));
+  border: 1.5px solid var(--hara);
   rotate: 45deg;
 }
 .book li a span {
@@ -1192,6 +1227,101 @@ section {
 .reveal.is-in {
   opacity: 1;
   transform: none;
+}
+
+@media (max-width: 719px) {
+  section {
+    padding-block: 64px;
+  }
+  .hero {
+    padding-block: 32px 56px;
+    gap: 40px;
+  }
+  .hero__cta .btn {
+    flex: 1 1 100%;
+  }
+  .sec-head {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .sec-head__no {
+    width: 42px;
+    height: 42px;
+    font-size: 17px;
+    margin: 0;
+  }
+  .sec-head p:not(.sec-head__no) {
+    font-size: 17px;
+  }
+  .finder {
+    top: 64px;
+    padding-block: 10px 12px;
+  }
+  .finder__search {
+    min-height: 52px;
+  }
+  .finder__search input {
+    font-size: 16px;
+  }
+  .topbar__in {
+    height: 64px;
+  }
+  .book {
+    margin-bottom: 12px;
+  }
+  .book__head {
+    cursor: pointer;
+    align-items: center;
+    padding: 16px 16px;
+    min-height: 60px;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .book__head h3 {
+    font-size: 21px;
+  }
+  .book__chev {
+    display: block;
+  }
+  .book li a {
+    padding-inline: 16px;
+  }
+  .slip {
+    padding: 24px 20px 22px 40px;
+  }
+  .phone__num {
+    font-size: 34px;
+  }
+  .sampark__cta .btn {
+    flex: 1 1 auto;
+  }
+  .map,
+  .map iframe {
+    min-height: 280px;
+  }
+  .perks li {
+    padding: 14px 0;
+  }
+  .steps__list span {
+    font-size: 44px;
+  }
+}
+
+@supports (interpolate-size: allow-keywords) {
+  @media (max-width: 719px) {
+    .book {
+      interpolate-size: allow-keywords;
+    }
+    .book::details-content {
+      height: 0;
+      overflow: clip;
+      transition: height 320ms var(--ease-out), content-visibility 320ms allow-discrete;
+    }
+    .book[open]::details-content {
+      height: auto;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

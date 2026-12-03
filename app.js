@@ -5,7 +5,6 @@
     {
       id: 'kary',
       title: 'प्रिंट, फोटो व फॉर्म',
-      tone: '#1e1a15',
       items: [
         ['सभी प्रकार के प्राइवेट / सरकारी नौकरी के फॉर्म', 'job form naukri sarkari private'],
         ['प्रिंट / स्कैन / फोटोकॉपी', 'print scan photocopy xerox'],
@@ -16,7 +15,6 @@
     {
       id: 'pan',
       title: 'पैन कार्ड व बैंकिंग',
-      tone: '#2b5d7a',
       items: [
         ['पैन कार्ड आवेदन', 'pan card apply'],
         ['बैंक NPCI', 'bank npci dbt'],
@@ -27,7 +25,6 @@
     {
       id: 'pahchan',
       title: 'पहचान व प्रमाण पत्र',
-      tone: '#b8321f',
       items: [
         ['पासपोर्ट / वोटर ID', 'passport voter id card'],
         ['ड्राइविंग लाइसेंस', 'driving licence license dl'],
@@ -41,7 +38,6 @@
     {
       id: 'krishi',
       title: 'कृषि एवं किसान सेवाएँ',
-      tone: '#1e5b3e',
       items: [
         ['किसान (खाद) बुकिंग', 'kisan khad fertilizer booking farmer'],
         ['किसान सम्मान निधि स्टेटस', 'pm kisan samman nidhi status farmer'],
@@ -53,7 +49,6 @@
     {
       id: 'yatra',
       title: 'यात्रा एवं परिवहन',
-      tone: '#a86d00',
       items: [
         ['हवाई जहाज टिकट / बस टिकट बुकिंग', 'flight air bus ticket booking'],
         ['होटल बुकिंग / ऑनलाइन यात्रा बुकिंग', 'hotel travel booking'],
@@ -66,7 +61,6 @@
     {
       id: 'bill',
       title: 'बिल एवं भुगतान सेवाएँ',
-      tone: '#2b5d7a',
       items: [
         ['मोबाइल रिचार्ज', 'mobile recharge'],
         ['बिजली बिल', 'bijli electricity bill'],
@@ -80,7 +74,6 @@
     {
       id: 'rojgar',
       title: 'रोजगार एवं शिक्षा सेवाएँ',
-      tone: '#b8321f',
       items: [
         ['रोजगार मेला पंजीकरण', 'rojgar mela job fair registration'],
         ['पुलिस भर्ती / सेना भर्ती / रेलवे भर्ती आवेदन', 'police army sena railway bharti job form'],
@@ -95,7 +88,6 @@
     {
       id: 'dharmik',
       title: 'धार्मिक एवं विशेष सेवाएँ',
-      tone: '#a86d00',
       items: [
         ['मंदिर / धार्मिक स्थल / दर्शन बुकिंग', 'mandir temple darshan booking'],
         ['हेलीकॉप्टर बुकिंग', 'helicopter booking'],
@@ -105,7 +97,6 @@
     {
       id: 'pension',
       title: 'पेंशन एवं सामाजिक सुरक्षा',
-      tone: '#1e5b3e',
       items: [
         ['वृद्धावस्था, विधवा एवं दिव्यांग पेंशन', 'old age widow vidhwa divyang pension'],
         ['मुख्यमंत्री सामूहिक विवाह योजना सहायता', 'samuhik vivah shadi yojana marriage'],
@@ -118,7 +109,6 @@
     {
       id: 'shikayat',
       title: 'सरकारी योजनाएँ एवं शिकायतें',
-      tone: '#1e1a15',
       items: [
         ['किसान योजनाओं से संबंधित शिकायत', 'kisan complaint shikayat'],
         ['निःशुल्क पुस्तक-योजनाओं की जानकारी', 'free book yojana jankari'],
@@ -130,7 +120,6 @@
     {
       id: 'anya',
       title: 'अन्य महत्वपूर्ण सेवाएँ',
-      tone: '#2b5d7a',
       items: [
         ['पंडित दीन दयाल उपाध्याय (कैशलेस कार्ड)', 'deen dayal cashless card health'],
         ['ECHS कार्ड / UMID कार्ड अप्लाई एवं डाउनलोड', 'echs umid card'],
@@ -142,7 +131,6 @@
     {
       id: 'vishesh',
       title: 'विशेष सहायता',
-      tone: '#b8321f',
       items: [
         ['थाने में रिपोर्ट के लिए एप्लीकेशन', 'thana police report application fir'],
         ['मोबाइल खोने / चोरी की एप्लीकेशन', 'mobile lost chori stolen application'],
@@ -180,6 +168,7 @@
   const empty = document.getElementById('empty');
   const emptyWa = document.getElementById('empty-wa');
 
+  const phone = window.matchMedia('(max-width: 719px)');
   let activeCat = 'all';
   let firstRender = true;
 
@@ -195,6 +184,7 @@
     const q = input.value.trim().toLowerCase();
     const re = q ? new RegExp(escapeRe(q), 'gi') : null;
     let shown = 0;
+    let openedOnPhone = 0;
 
     const html = CATEGORIES.map((cat, i) => {
       if (activeCat !== 'all' && cat.id !== activeCat) return '';
@@ -211,14 +201,16 @@
           return `<li><a href="${waLink(label)}" target="_blank" rel="noopener"><span>${text}</span><span class="go">पूछें →</span></a></li>`;
         })
         .join('');
-      return `<article class="book" style="--tone:${cat.tone}">
-        <header class="book__head">
+      const open = !phone.matches || Boolean(q) || activeCat !== 'all' || ++openedOnPhone === 1;
+      return `<details class="book"${open ? ' open' : ''}>
+        <summary class="book__head">
           <span class="book__no">${pad(i + 1)}</span>
           <h3>${escapeHtml(cat.title)}</h3>
           <span class="book__n">${String(items.length)} सेवाएँ</span>
-        </header>
+          <svg class="book__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+        </summary>
         <ul>${rows}</ul>
-      </article>`;
+      </details>`;
     }).join('');
 
     ledger.innerHTML = html;
@@ -272,7 +264,38 @@
     }, 90);
   });
 
+  ledger.addEventListener('click', (e) => {
+    const summary = e.target.closest('summary');
+    if (summary && !phone.matches) e.preventDefault();
+  });
+
+  phone.addEventListener('change', render);
+
   render();
+
+  const installBtns = document.querySelectorAll('[data-install]');
+  let deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    installBtns.forEach((b) => (b.hidden = false));
+  });
+  installBtns.forEach((b) =>
+    b.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installBtns.forEach((x) => (x.hidden = true));
+    })
+  );
+  window.addEventListener('appinstalled', () => installBtns.forEach((b) => (b.hidden = true)));
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    });
+  }
 
   const topbar = document.querySelector('.topbar');
   const dock = document.querySelector('.dock');
