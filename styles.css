@@ -1602,8 +1602,15 @@ section {
   }
 }
 .prow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
   padding: 14px 12px;
   border-bottom: 1px dashed var(--line);
+  min-width: 0;
+}
+.prow__text {
+  flex: 1;
   min-width: 0;
 }
 .prow__t {
@@ -1621,42 +1628,46 @@ section {
 }
 .prow__links {
   display: flex;
-  flex-wrap: wrap;
   gap: 6px;
-  margin-top: 10px;
+  flex: none;
 }
 .plink {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 36px;
-  max-width: 100%;
-  padding: 0 12px;
-  border-radius: 10px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
   background: rgb(30 91 62 / 0.08);
   color: var(--hara-deep);
-  font: 500 14px/1.2 var(--sans);
   text-decoration: none;
-  overflow-wrap: anywhere;
   transition: background-color 160ms ease, color 160ms ease, transform 160ms var(--ease-out);
 }
 .plink svg {
-  flex: none;
-  width: 14px;
-  height: 14px;
+  width: 19px;
+  height: 19px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 2.2;
+  stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
   transition: transform 200ms var(--ease-out);
 }
-.plink:active {
-  transform: scale(0.97);
+.plink__n {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 600 11px/18px var(--sans);
+  text-align: center;
 }
-.plink--wa {
-  background: rgb(227 162 26 / 0.16);
-  color: var(--ink);
+.plink:active {
+  transform: scale(0.94);
 }
 @media (hover: hover) and (pointer: fine) {
   .plink:hover {
@@ -1665,10 +1676,6 @@ section {
   }
   .plink:hover svg {
     transform: translate(1px, -1px);
-  }
-  .plink--wa:hover {
-    background: var(--haldi);
-    color: var(--ink);
   }
 }
 .plink:focus-visible {
@@ -1695,9 +1702,6 @@ section {
     padding: 2px 6px 8px;
   }
   .prow {
-    padding: 12px 10px;
-  }
-  .plink {
-    min-height: 40px;
+    padding: 12px 8px;
   }
 }
