@@ -1,4 +1,4 @@
-const VERSION = 'janseva-v9';
+const VERSION = 'janseva-v10';
 const CORE = [
   './',
   './index.html',
