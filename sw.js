@@ -1,4 +1,4 @@
-const VERSION = 'janseva-v7';
+const VERSION = 'janseva-v8';
 const CORE = [
   './',
   './index.html',
@@ -6,7 +6,9 @@ const CORE = [
   './app.js',
   './portals.js',
   './manifest.webmanifest',
-  './assets/favicon.svg',
+  './assets/logo/logo-144.webp',
+  './assets/logo/logo-144.png',
+  './assets/icons/favicon-32.png',
   './assets/shivam-portrait.webp',
   './assets/shivam-portrait.jpg',
   './assets/shivam-standing.webp',
