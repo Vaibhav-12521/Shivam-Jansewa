@@ -67,6 +67,7 @@
       <nav class="nav" aria-label="मुख्य मेनू">
         <a href="#sevaen">सेवाएँ</a>
         <a href="#vishesh">विशेष सहायता</a>
+        <a href="#portal">सरकारी वेबसाइटें</a>
         <a href="#parichay">परिचय</a>
         <a href="#sampark">संपर्क</a>
       </nav>
@@ -208,6 +209,37 @@
       </div>
     </section>
 
+    <section class="services portal" id="portal" aria-labelledby="portal-title">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="sec-head__no">03</p>
+          <div>
+            <h2 id="portal-title">सरकारी <em>वेबसाइटें</em></h2>
+            <p>केंद्र और उत्तर प्रदेश सरकार की सभी ज़रूरी आधिकारिक वेबसाइटें एक जगह। लिंक खोलकर खुद देखें, या आवेदन के लिए हमसे संपर्क करें।</p>
+          </div>
+        </header>
+
+        <div class="finder reveal">
+          <label class="finder__search" for="pq">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.96 12.06l4.24 4.24-1.4 1.4-4.24-4.24A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg>
+            <span class="sr">वेबसाइट खोजें</span>
+            <input id="pq" type="search" autocomplete="off" placeholder="वेबसाइट खोजें: राशन, पेंशन, pmkisan" />
+            <kbd class="finder__count" id="pcount" aria-live="polite"></kbd>
+          </label>
+          <div class="chips" id="pchips" role="tablist" aria-label="वेबसाइट की श्रेणी चुनें"></div>
+        </div>
+
+        <div class="plist" id="plist"></div>
+
+        <div class="empty" id="pempty" hidden>
+          <p class="empty__title">यह वेबसाइट सूची में नहीं मिली</p>
+          <p>दूसरे शब्द से खोजें, या हमसे पूछ लीजिए।</p>
+        </div>
+
+        <p class="portal__note">ये सभी सरकारी विभागों की आधिकारिक वेबसाइटें हैं। किसी भी सेवा के लिए अपनी जानकारी केवल आधिकारिक वेबसाइट पर ही भरें।</p>
+      </div>
+    </section>
+
     <section class="parichay" id="parichay" aria-labelledby="parichay-title">
       <div class="wrap parichay__in">
         <figure class="parichay__photo reveal">
@@ -222,7 +254,7 @@
 
         <div class="parichay__copy">
           <header class="sec-head sec-head--left reveal">
-            <p class="sec-head__no">03</p>
+            <p class="sec-head__no">04</p>
             <div>
               <h2 id="parichay-title">आपका भरोसा, <em>हमारी सेवा।</em></h2>
             </div>
@@ -244,7 +276,7 @@
     <section class="steps" aria-labelledby="steps-title">
       <div class="wrap">
         <header class="sec-head reveal">
-          <p class="sec-head__no">04</p>
+          <p class="sec-head__no">05</p>
           <div><h2 id="steps-title">काम कैसे होता है</h2></div>
         </header>
         <ol class="steps__list">
@@ -259,7 +291,7 @@
       <div class="wrap sampark__in">
         <div class="sampark__copy">
           <header class="sec-head sec-head--left reveal">
-            <p class="sec-head__no">05</p>
+            <p class="sec-head__no">06</p>
             <div><h2 id="sampark-title">संपर्क करें</h2></div>
           </header>
 
@@ -314,6 +346,7 @@
   </nav>
 
   <script src="app.js" defer></script>
+  <script src="portals.js" defer></script>
   <dialog class="howto" id="howto" aria-labelledby="howto-title">
     <div class="howto__card">
       <div class="howto__head">

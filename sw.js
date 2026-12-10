@@ -1,9 +1,10 @@
-const VERSION = 'janseva-v4';
+const VERSION = 'janseva-v5';
 const CORE = [
   './',
   './index.html',
   './styles.css',
   './app.js',
+  './portals.js',
   './manifest.webmanifest',
   './assets/favicon.svg',
   './assets/shivam-portrait.webp',

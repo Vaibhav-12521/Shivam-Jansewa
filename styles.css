@@ -1544,3 +1544,160 @@ section {
     animation-name: howto-fade;
   }
 }
+
+.portal {
+  background: var(--paper);
+}
+.portal .finder {
+  background: var(--paper);
+}
+.chip__n {
+  font-size: 12px;
+  opacity: 0.6;
+  margin-left: 2px;
+}
+.chips.is-muted .chip {
+  opacity: 0.45;
+}
+.plist {
+  display: grid;
+  gap: 20px;
+}
+.pbook {
+  padding: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 1px 0 rgb(30 26 21 / 0.04), 0 14px 32px -22px rgb(30 26 21 / 0.28);
+  overflow: hidden;
+}
+.pbook__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 24px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.pbook__head h3 {
+  font-size: 22px;
+  margin: 0;
+}
+.pbook__head span {
+  font-size: 14px;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+.pbook ul {
+  list-style: none;
+  margin: 0;
+  padding: 6px 12px 12px;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 860px) {
+  .pbook ul {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+  }
+}
+.prow {
+  padding: 14px 12px;
+  border-bottom: 1px dashed var(--line);
+  min-width: 0;
+}
+.prow__t {
+  margin: 0;
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.prow__d {
+  margin: 2px 0 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.prow__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.plink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  max-width: 100%;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: rgb(30 91 62 / 0.08);
+  color: var(--hara-deep);
+  font: 500 14px/1.2 var(--sans);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms var(--ease-out);
+}
+.plink svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 200ms var(--ease-out);
+}
+.plink:active {
+  transform: scale(0.97);
+}
+.plink--wa {
+  background: rgb(227 162 26 / 0.16);
+  color: var(--ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  .plink:hover {
+    background: var(--hara);
+    color: var(--paper);
+  }
+  .plink:hover svg {
+    transform: translate(1px, -1px);
+  }
+  .plink--wa:hover {
+    background: var(--haldi);
+    color: var(--ink);
+  }
+}
+.plink:focus-visible {
+  outline: 2px solid var(--hara);
+  outline-offset: 2px;
+}
+.portal__note {
+  margin: 24px 0 0;
+  font-size: 14.5px;
+  color: var(--ink-soft);
+  max-width: 60em;
+}
+@media (max-width: 719px) {
+  .pbook {
+    border-radius: 18px;
+  }
+  .pbook__head {
+    padding: 16px 16px 12px;
+  }
+  .pbook__head h3 {
+    font-size: 20px;
+  }
+  .pbook ul {
+    padding: 2px 6px 8px;
+  }
+  .prow {
+    padding: 12px 10px;
+  }
+  .plink {
+    min-height: 40px;
+  }
+}
